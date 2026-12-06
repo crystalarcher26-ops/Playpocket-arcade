@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Play free quick games, puzzles and brain challenges at PlayPocket Arcade.">
+<title>PlayPocket Arcade — Free games for everyone</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--paper:#f7f8fc;--card:#fff;--purple:#6558d3;--pink:#ef6ca8;--line:#e8eaf2;--shadow:0 12px 34px #1e24500e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#5548c8,#9a66db 60%,#ef77aa);color:white;padding:22px max(20px,calc((100% - 1120px)/2)) 54px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1120px;margin:auto}
+.logo{font-weight:900;font-size:1.2rem;letter-spacing:-.5px}.logo span{background:#ffffff2b;padding:7px 9px;border-radius:11px;margin-right:7px}
+nav a{color:white;text-decoration:none;font-weight:650;margin-left:18px;font-size:.92rem}
+.hero{max-width:1120px;margin:42px auto 0}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:2px;font-weight:800;opacity:.85}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.04;letter-spacing:-2px;margin:10px 0 14px;max-width:700px}
+.hero p{max-width:590px;color:#f4efff;font-size:1.08rem;margin:0 0 23px}
+.pill{display:inline-block;background:#fff;color:#5145b9;padding:10px 16px;border-radius:99px;font-weight:800;text-decoration:none}
+main{max-width:1120px;margin:-25px auto 70px;padding:0 20px}
+.toolbar{background:white;padding:16px;border-radius:18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input,select,button{font:inherit}#search{flex:1;min-width:180px;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;cursor:pointer;color:var(--muted);font-weight:700}.filter.active{background:#eeeaff;border-color:#d8d1ff;color:#5145b9}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 15px;gap:12px}.section-head h2{margin:0;font-size:1.55rem;letter-spacing:-.5px}.section-head p{margin:3px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.game-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.game-art{height:125px;display:grid;place-items:center;font-size:3.3rem;background:linear-gradient(135deg,#f0edff,#ffeaf3)}
+.game-card:nth-child(3n+2) .game-art{background:linear-gradient(135deg,#e4f8f5,#e9efff)}
+.game-card:nth-child(3n) .game-art{background:linear-gradient(135deg,#fff2db,#ffe8ed)}
+.game-info{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.game-info h3{margin:0 0 4px}.game-info p{margin:0 0 14px;color:var(--muted);font-size:.92rem;flex:1}
+.play{border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 15px;font-weight:800;cursor:pointer}.play:hover{filter:brightness(1.08)}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px;box-shadow:var(--shadow)}.panel.open{display:block}
+.panel-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.panel h2{margin:0}.close{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 11px;cursor:pointer}
+.game-area{max-width:620px;margin:20px auto 5px;text-align:center}.game-area p{color:var(--muted)}
+.action{background:var(--purple);color:white;border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer;margin:5px}.action.alt{background:#eeeaff;color:#5145b9}
+.big-number{font-size:2rem;font-weight:900;margin:12px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:360px;margin:15px auto}.tile{aspect-ratio:1;border:0;border-radius:12px;background:#eeeaff;font-size:1.7rem;cursor:pointer}.tile.revealed{background:#fff0f6}
+.ttt{display:grid;grid-template-columns:repeat(3,82px);gap:7px;justify-content:center;margin:15px}.ttt button{height:82px;border:0;border-radius:12px;background:#eeeaff;font-size:2rem;font-weight:900;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}footer a{color:#5145b9}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{margin-top:30px}nav a{margin-left:10px}}
+@media(max-width:500px){.grid{grid-template-columns:1fr 1fr;gap:10px}.game-art{height:95px}.game-info{padding:12px}.game-info h3{font-size:1rem}.game-info p{font-size:.83rem}.game-info .play{width:100%}nav .links{display:none}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="logo"><span>🎮</span>PlayPocket Arcade</div><div class="links"><a href="#games">Games</a><a href="#about">About</a></div></nav>
+<div class="hero"><div class="eyebrow">A little fun goes a long way</div><h1>Big fun. Tiny breaks.</h1><p>Jump into quick games, brain teasers and friendly challenges. No downloads. Just pick a game and play.</p><a class="pill" href="#games">Explore free games ↓</a></div>
+</header>
+<main id="games">
+<div class="toolbar"><input id="search" type="search" placeholder="Search games…"><div class="filters"><button class="filter active" data-filter="All">All games</button><button class="filter" data-filter="Puzzle">Puzzle</button><button class="filter" data-filter="Classic">Classic</button><button class="filter" data-filter="Quick">Quick play</button></div></div>
+<div class="section-head"><div><h2>Pick your next game</h2><p>Free browser games for curious minds and quick breaks.</p></div><strong id="count">6 games</strong></div>
+<div class="grid" id="grid">
+<article class="game-card" data-name="memory match" data-category="Puzzle"><div class="game-art">🧠</div><div class="game-info"><h3>Memory Match</h3><p>Flip the cards and find all the matching pairs.</p><button class="play" data-game="memory">Play game</button></div></article>
+<article class="game-card" data-name="number guess" data-category="Quick"><div class="game-art">🔢</div><div class="game-info"><h3>Number Guess</h3><p>Can you find the secret number in as few tries as possible?</p><button class="play" data-game="guess">Play game</button></div></article>
+<article class="game-card" data-name="rock paper scissors" data-category="Classic"><div class="game-art">✊</div><div class="game-info"><h3>Rock Paper Scissors</h3><p>Choose your move and take on the computer.</p><button class="play" data-game="rps">Play game</button></div></article>
+<article class="game-card" data-name="tic tac toe" data-category="Classic"><div class="game-art">⭕</div><div class="game-info"><h3>Tic-Tac-Toe</h3><p>A familiar favorite. Get three in a row to win.</p><button class="play" data-game="ttt">Play game</button></div></article>
+<article class="game-card" data-name="quick click" data-category="Quick"><div class="game-art">⚡</div><div class="game-info"><h3>Quick Click</h3><p>Test your focus. Click the target as many times as you can.</p><button class="play" data-game="click">Play game</button></div></article>
+<article class="game-card" data-name="word scramble" data-category="Puzzle"><div class="game-art">🔤</div><div class="game-info"><h3>Word Scramble</h3><p>Unscramble the letters and reveal the hidden word.</p><button class="play" data-game="word">Play game</button></div></article>
+</div>
+<section class="panel" id="panel"><div class="panel-top"><h2 id="gameTitle">Game</h2><button class="close" id="close">Close ✕</button></div><div class="game-area" id="gameArea"></div></section>
+<section id="about" style="margin-top:42px"><div class="section-head"><div><h2>Made for a little everyday fun</h2><p>PlayPocket Arcade is a growing collection of simple games you can enjoy right in your browser.</p></div></div></section>
+</main>
+<footer>© <span id="year"></span> PlayPocket Arcade · Made for fun. <br>Contact: <a href="mailto:hello@example.com">hello@example.com</a> <br><small>Starter website. Replace the sample contact email before publishing.</small></footer>
+<script>
+const panel=document.querySelector('#panel'),area=document.querySelector('#gameArea'),title=document.querySelector('#gameTitle');
+document.querySelector('#year').textContent=new Date().getFullYear();
+document.querySelector('#close').onclick=()=>panel.classList.remove('open');
+function show(name,html){title.textContent=name;area.innerHTML=html;panel.classList.add('open');panel.scrollIntoView({behavior:'smooth',block:'start'});}
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>launch(b.dataset.game));
+function launch(g){
+if(g==='guess'){let secret=Math.ceil(Math.random()*50),tries=0;show('Number Guess',`<p>I'm thinking of a number from 1 to 50.</p><input id="guessInput" type="number" min="1" max="50" placeholder="Your guess"><button class="action" id="guessBtn">Guess</button><div class="big-number" id="guessMsg">Good luck!</div><p id="guessTries">Guesses: 0</p>`);document.querySelector('#guessBtn').onclick=()=>{let v=+document.querySelector('#guessInput').value;tries++;let m=v===secret?'🎉 You got it! New game?':v<secret?'Too low — try again!':'Too high — try again!';document.querySelector('#guessMsg').textContent=m;document.querySelector('#guessTries').textContent='Guesses: '+tries;if(v===secret)document.querySelector('#guessBtn').onclick=()=>launch('guess');};}
+if(g==='rps'){show('Rock Paper Scissors',`<p>Make your move!</p><button class="action" data-m="Rock">✊ Rock</button><button class="action" data-m="Paper">✋ Paper</button><button class="action" data-m="Scissors">✌️ Scissors</button><div class="big-number" id="rpsResult">Ready?</div>`);area.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{let a=b.dataset.m,c=['Rock','Paper','Scissors'][Math.floor(Math.random()*3)],r=a===c?'It’s a tie!':({Rock:'Scissors',Paper:'Rock',Scissors:'Paper'}[a]===c?'You win! 🎉':'Computer wins!');document.querySelector('#rpsResult').textContent=`You: ${a} · Computer: ${c} — ${r}`;});}
+if(g==='ttt'){let cells=Array(9).fill(''),turn='X',done=false;show('Tic-Tac-Toe',`<p>You are X. The computer is O. Take the first turn.</p><div class="ttt">${cells.map((_,i)=>`<button data-i="${i}"></button>`).join('')}</div><div class="big-number" id="tttMsg">Your turn</div><button class="action alt" id="tttReset">New round</button>`);const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];function status(){let w=wins.find(x=>cells[x[0]]&&cells[x[0]]===cells[x[1]]&&cells[x[1]]===cells[x[2]]);if(w){done=true;return cells[w[0]]==='X'?'You win! 🎉':'Computer wins!';}if(cells.every(Boolean)){done=true;return 'It’s a draw!';}return '';}function paint(){area.querySelectorAll('[data-i]').forEach((b,i)=>b.textContent=cells[i]);}function computer(){let free=cells.map((v,i)=>v?null:i).filter(v=>v!==null);if(free.length&&!done){cells[free[Math.floor(Math.random()*free.length)]]='O';let s=status();document.querySelector('#tttMsg').textContent=s||'Your turn';paint();}}area.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;if(done||cells[i])return;cells[i]='X';let s=status();paint();if(s)document.querySelector('#tttMsg').textContent=s;else{document.querySelector('#tttMsg').textContent='Computer thinking…';setTimeout(computer,250);}});document.querySelector('#tttReset').onclick=()=>launch('ttt');}
+if(g==='click'){show('Quick Click',`<p>Click the button as many times as you can in 10 seconds.</p><div class="big-number" id="clickScore">0</div><div id="clickTime">10 seconds</div><button class="action" id="target">Start!</button>`);let score=0,left=10,timer=null,started=false;document.querySelector('#target').onclick=()=>{if(!started){started=true;document.querySelector('#target').textContent='CLICK!';timer=setInterval(()=>{left--;document.querySelector('#clickTime').textContent=left+' seconds';if(left<=0){clearInterval(timer);document.querySelector('#target').disabled=true;document.querySelector('#target').textContent='Time up!';}},1000);return;}if(left>0){score++;document.querySelector('#clickScore').textContent=score;}};}
+if(g==='memory'){let vals=['🍓','🚀','🐼','🌈','🍉','🎈','🐸','⭐'],cards=[...vals,...vals].sort(()=>Math.random()-.5),first=null,lock=false,matches=0;show('Memory Match',`<p>Find all 8 pairs. Moves: <strong id="moves">0</strong></p><div class="tiles">${cards.map((_,i)=>`<button class="tile" data-i="${i}">?</button>`).join('')}</div><div id="memMsg">Find a matching pair!</div><button class="action alt" id="memReset">Shuffle cards</button>`);let moves=0;area.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;if(lock||b.classList.contains('revealed')||b.disabled)return;b.textContent=cards[i];b.classList.add('revealed');if(first===null){first=b;return;}moves++;document.querySelector('#moves').textContent=moves;if(first.textContent===b.textContent){first.disabled=b.disabled=true;first=null;matches++;if(matches===8)document.querySelector('#memMsg').textContent='You matched them all! 🎉';}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent=b.textContent='?';prev.classList.remove('revealed');b.classList.remove('revealed');lock=false;},700);}});document.querySelector('#memReset').onclick=()=>launch('memory');}
+if(g==='word'){let words=['PLANET','GARDEN','PUZZLE','SUNSHINE','RAINBOW','POCKET'],word=words[Math.floor(Math.random()*words.length)],scrambled=word.split('').sort(()=>Math.random()-.5).join('');show('Word Scramble',`<p>Unscramble these letters:</p><div class="big-number">${scrambled}</div><input id="wordInput" placeholder="Type your answer" autocomplete="off"><button class="action" id="wordCheck">Check</button><div class="big-number" id="wordMsg">You’ve got this!</div><button class="action alt" id="wordNew">New word</button>`);document.querySelector('#wordCheck').onclick=()=>{document.querySelector('#wordMsg').textContent=document.querySelector('#wordInput').value.trim().toUpperCase()===word?'Correct! 🎉':'Not quite — try again.';};document.querySelector('#wordNew').onclick=()=>launch('word');}
+}
+const search=document.querySelector('#search');let filter='All';function apply(){let shown=0;document.querySelectorAll('.game-card').forEach(c=>{let ok=(filter==='All'||c.dataset.category===filter)&&c.dataset.name.includes(search.value.toLowerCase());c.style.display=ok?'flex':'none';if(ok)shown++;});document.querySelector('#count').textContent=shown+' games';}search.oninput=apply;document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;apply();});
+</script>
+</body></html>
