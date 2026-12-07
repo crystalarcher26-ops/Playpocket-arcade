@@ -99,3 +99,58 @@ const search=document.querySelector('#search');let filter='All';function apply()
 let bestScore = localStorage.getItem("playPocketBest") || 0;
 document.getElementById("best-score").textContent = bestScore;
 </script>
+
+<section id="leaderboard">
+  <h2>🏆 PlayPocket Top 5 Players</h2>
+
+  <input id="playerName" placeholder="Enter your name">
+
+  <input id="playerScore" type="number"
+    placeholder="Enter your score">
+
+  <button onclick="addPlayerScore()">Submit Score</button>
+
+  <ol id="topPlayers"></ol>
+</section>
+
+<script>
+function addPlayerScore() {
+  const name = document.getElementById("playerName").value.trim();
+  const score = Number(document.getElementById("playerScore").value);
+
+  if (!name || !Number.isFinite(score) || score < 0) {
+    alert("Please enter your name and a valid score!");
+    return;
+  }
+
+  let scores = JSON.parse(
+    localStorage.getItem("playPocketScores") || "[]"
+  );
+
+  scores.push({name, score});
+  scores.sort((a, b) => b.score - a.score);
+  scores = scores.slice(0, 5);
+
+  localStorage.setItem("playPocketScores", JSON.stringify(scores));
+
+  document.getElementById("playerName").value = "";
+  document.getElementById("playerScore").value = "";
+
+  showTopPlayers();
+}
+
+function showTopPlayers() {
+  const scores = JSON.parse(
+    localStorage.getItem("playPocketScores") || "[]"
+  );
+
+  document.getElementById("topPlayers").innerHTML =
+    scores.map(player =>
+      `<li>${player.name} — ${player.score}</li>`
+    ).join("");
+}
+
+showTopPlayers();
+</script>
+
+
