@@ -76,3 +76,26 @@ if(g==='word'){let words=['PLANET','GARDEN','PUZZLE','SUNSHINE','RAINBOW','POCKE
 const search=document.querySelector('#search');let filter='All';function apply(){let shown=0;document.querySelectorAll('.game-card').forEach(c=>{let ok=(filter==='All'||c.dataset.category===filter)&&c.dataset.name.includes(search.value.toLowerCase());c.style.display=ok?'flex':'none';if(ok)shown++;});document.querySelector('#count').textContent=shown+' games';}search.oninput=apply;document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;apply();});
 </script>
 </body></html>
+<section id="high-scores">
+  <h2>🏆 High Scores</h2>
+  <p>Keep playing and beat your personal best!</p>
+  <div id="score-board">
+    <p>Your best score: <span id="best-score">0</span></p>
+  </div>
+</section>
+
+<style>
+#high-scores {
+  text-align: center;
+  padding: 30px;
+  color: white;
+  background: #25104a;
+  border-radius: 15px;
+  margin: 20px;
+}
+</style>
+
+<script>
+let bestScore = localStorage.getItem("playPocketBest") || 0;
+document.getElementById("best-score").textContent = bestScore;
+</script>
