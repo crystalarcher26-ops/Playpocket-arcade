@@ -7,7 +7,7 @@ Preview:
 Open index.html in a web browser. No installation or paid software is needed.
 
 Before publishing:
-1. Replace hello@example.com with an email address you control.
+1. Replace craytalarcher26@icloud.com with an email address you control.
 2. Test every game on a phone and computer.
 3. Add your own privacy/contact information if you add analytics, ads, accounts, or collect information.
 4. Only add games, images, fonts, and other assets that you own or are licensed to use.
